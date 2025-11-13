@@ -1,0 +1,6 @@
+# Test output files
+test_phase*.txt
+run_all_tests.bat
+
+# Data dir
+/data/

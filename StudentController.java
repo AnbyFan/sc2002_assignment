@@ -1,0 +1,184 @@
+//when logged in as student
+//control class to help graceful handlfign
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Comparator;
+
+public class StudentController {
+    private DataManager dataManager;
+
+    public StudentController(DataManager dataManager) {
+        this.dataManager = dataManager;
+    }
+
+    public Student authenticate(String userID, String password) {
+        for (Student s : dataManager.getStudents()) {
+            if (s.getUserID().equals(userID) && s.getPassword().equals(password)) {
+                return s;
+            }
+        }
+        return null;
+    }
+
+    public ArrayList<Internship> getAvailableInternships(Student student) {
+        ArrayList<Internship> available = new ArrayList<>();
+        LocalDate today = LocalDate.now();
+        
+        for (Internship internship : dataManager.getInternships()) {
+            if (internship.isVisible() && 
+                internship.getStatus().equals("Approved") && 
+                internship.getClosingDate().isAfter(today) &&
+                !internship.getStatus().equals("Filled")) {
+                
+                if (student.getYearOfStudy() <= 2 && !internship.getLevel().equals("Basic")) {
+                    continue;
+                }
+                
+                available.add(internship);
+            }
+        }
+        
+        available.sort(Comparator.comparing(Internship::getTitle));
+        return available;
+    }
+
+    public String applyForInternship(Student student, String internshipID) {
+        long pendingCount = dataManager.getApplications().stream()
+            .filter(a -> a.getStudentID().equals(student.getUserID()))
+            .filter(a -> a.getStatus().equals("Pending") || a.getStatus().equals("Successful"))
+            .count();
+        
+        if (pendingCount >= 3) {
+            return "You already have 3 active applications. Cannot apply for more.";
+        }
+        
+        Internship internship = findInternship(internshipID);
+        if (internship == null) {
+            return "Internship not found!";
+        }
+        
+        if (!internship.getStatus().equals("Approved")) {
+            return "This internship is not approved yet!";
+        }
+        
+        if (internship.getClosingDate().isBefore(LocalDate.now())) {
+            return "This internship application period has closed!";
+        }
+        
+        if (student.getYearOfStudy() <= 2 && !internship.getLevel().equals("Basic")) {
+            return "Year 1-2 students can only apply for Basic level internships!";
+        }
+        
+        for (Application app : dataManager.getApplications()) {
+            if (app.getStudentID().equals(student.getUserID()) && 
+                app.getInternshipID().equals(internshipID) &&
+                !app.getStatus().equals("Withdrawn")) {
+                return "You have already applied for this internship!";
+            }
+        }
+        
+        String appID = "A" + String.format("%04d", dataManager.getNextApplicationID());
+        Application app = new Application(appID, student.getUserID(), internshipID);
+        dataManager.getApplications().add(app);
+        
+        return "Application submitted successfully! Application ID: " + appID;
+    }
+
+    public ArrayList<Application> getMyApplications(Student student) {
+        ArrayList<Application> myApps = new ArrayList<>();
+        for (Application app : dataManager.getApplications()) {
+            if (app.getStudentID().equals(student.getUserID())) {
+                myApps.add(app);
+            }
+        }
+        return myApps;
+    }
+
+    public String acceptPlacement(Student student, String appID) {
+        Application selectedApp = null;
+        for (Application app : dataManager.getApplications()) {
+            if (app.getApplicationID().equals(appID) && 
+                app.getStudentID().equals(student.getUserID()) &&
+                app.getStatus().equals("Successful")) {
+                selectedApp = app;
+                break;
+            }
+        }
+        
+        if (selectedApp == null) {
+            return "Invalid Application ID or application not successful!";
+        }
+        
+        selectedApp.setStatus("Confirmed");
+        
+        Internship internship = findInternship(selectedApp.getInternshipID());
+        internship.setFilledSlots(internship.getFilledSlots() + 1);
+        if (internship.getFilledSlots() >= internship.getSlots()) {
+            internship.setStatus("Filled");
+        }
+        
+        for (Application app : dataManager.getApplications()) {
+            if (app.getStudentID().equals(student.getUserID()) && 
+                !app.getApplicationID().equals(appID) &&
+                !app.getStatus().equals("Withdrawn") &&
+                !app.getStatus().equals("Confirmed")) {
+                app.setStatus("Withdrawn");
+            }
+        }
+        
+        return "Placement accepted! All other applications have been withdrawn.";
+    }
+
+    public String requestWithdrawal(Student student, String appID) {
+        Application app = findApplication(appID);
+        if (app == null || !app.getStudentID().equals(student.getUserID())) {
+            return "Invalid Application ID!";
+        }
+        
+        if (app.getStatus().equals("Withdrawn")) {
+            return "This application is already withdrawn!";
+        }
+        
+        if (app.getStatus().equals("Confirmed")) {
+            for (WithdrawalRequest wr : dataManager.getWithdrawalRequests()) {
+                if (wr.getApplicationID().equals(appID) && wr.getStatus().equals("Pending")) {
+                    return "You already have a pending withdrawal request for this application!";
+                }
+            }
+            
+            String reqID = "W" + String.format("%04d", dataManager.getNextWithdrawalID());
+            WithdrawalRequest wr = new WithdrawalRequest(reqID, appID, student.getUserID());
+            dataManager.getWithdrawalRequests().add(wr);
+            return "Withdrawal request submitted for approval. Request ID: " + reqID;
+        } else {
+            app.setStatus("Withdrawn");
+            return "Application withdrawn successfully!";
+        }
+    }
+
+    public void changePassword(Student student, String newPassword) {
+        student.setPassword(newPassword);
+    }
+
+    private Internship findInternship(String internshipID) {
+        for (Internship i : dataManager.getInternships()) {
+            if (i.getInternshipID().equals(internshipID)) return i;
+        }
+        return null;
+    }
+
+    private Application findApplication(String applicationID) {
+        for (Application a : dataManager.getApplications()) {
+            if (a.getApplicationID().equals(applicationID)) return a;
+        }
+        return null;
+    }
+
+    public Student findStudent(String studentID) {
+        for (Student s : dataManager.getStudents()) {
+            if (s.getUserID().equals(studentID)) return s;
+        }
+        return null;
+    }
+}
