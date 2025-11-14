@@ -1,3 +1,11 @@
+/**
+ * User interface class for company representative interactions in the internship placement system.
+ * Displays login/registration screen, menus, and handles all company rep-related user interactions.
+ * Provides company representatives with a command-line interface to manage internships and applications.
+ * 
+ * @author SCEC Group 2
+ * @version 1.67👐
+ */
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -7,6 +15,13 @@ public class CompanyRepUI {
     private CompanyRepController companyRepController;
     private StudentController studentController;
 
+    /**
+     * Constructs a CompanyRepUI with a Scanner, CompanyRepController, and StudentController.
+     * 
+     * @param sc the Scanner for user input
+     * @param companyRepController the CompanyRepController for business logic
+     * @param studentController the StudentController for accessing student information
+     */
     public CompanyRepUI(Scanner sc, CompanyRepController companyRepController, 
                         StudentController studentController) {
         this.sc = sc;
@@ -14,6 +29,9 @@ public class CompanyRepUI {
         this.studentController = studentController;
     }
 
+    /**
+     * Displays the company representative login/registration screen.
+     */
     public void displayLoginScreen() {
         System.out.println("\nCompany Representative Portal");
         System.out.println("-----------------------------");
@@ -21,34 +39,40 @@ public class CompanyRepUI {
         System.out.println("(2) Register");
         System.out.print("Enter option: ");
         
-        int choice = sc.nextInt();
-        sc.nextLine();
+        try {
+            int choice = Integer.parseInt(sc.nextLine());
 
-        if (choice == 2) {
-            registerCompanyRep();
-            return;
+            if (choice == 2) {
+                registerCompanyRep();
+                return;
+            }
+
+            System.out.print("Enter Email (Company Rep ID): ");
+            String userID = sc.nextLine();
+            System.out.print("Enter Password: ");
+            String password = sc.nextLine();
+
+            CompanyRep rep = companyRepController.authenticate(userID, password);
+            if (rep == null) {
+                System.out.println("Invalid credentials!");
+                return;
+            }
+
+            if (!rep.isApproved()) {
+                System.out.println("Your account is pending approval from Career Center Staff.");
+                return;
+            }
+
+            System.out.println("Login successful! Welcome, " + rep.getName());
+            displayCompanyRepMenu(rep);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid input. Please enter a number.");
         }
-
-        System.out.print("Enter Email (Company Rep ID): ");
-        String userID = sc.nextLine();
-        System.out.print("Enter Password: ");
-        String password = sc.nextLine();
-
-        CompanyRep rep = companyRepController.authenticate(userID, password);
-        if (rep == null) {
-            System.out.println("Invalid credentials!");
-            return;
-        }
-
-        if (!rep.isApproved()) {
-            System.out.println("Your account is pending approval from Career Center Staff.");
-            return;
-        }
-
-        System.out.println("Login successful! Welcome, " + rep.getName());
-        displayCompanyRepMenu(rep);
     }
 
+    /**
+     * Handles the company representative registration process.
+     */
     private void registerCompanyRep() {
         System.out.println("\nRegister Company Representative");
         System.out.println("-------------------------------");
@@ -69,6 +93,11 @@ public class CompanyRepUI {
         System.out.println(result);
     }
 
+    /**
+     * Displays the main company representative menu and handles menu navigation.
+     * 
+     * @param rep the logged-in company representative
+     */
     private void displayCompanyRepMenu(CompanyRep rep) {
         boolean loggedIn = true;
         while (loggedIn) {
@@ -85,44 +114,52 @@ public class CompanyRepUI {
             System.out.println("(9) Logout");
             System.out.print("Enter option: ");
 
-            int option = sc.nextInt();
-            sc.nextLine();
+            try {
+                int option = Integer.parseInt(sc.nextLine());
 
-            switch (option) {
-                case 1:
-                    createInternship(rep);
-                    break;
-                case 2:
-                    viewMyInternships(rep);
-                    break;
-                case 3:
-                    viewApplicationsForInternships(rep);
-                    break;
-                case 4:
-                    approveRejectApplications(rep);
-                    break;
-                case 5:
-                    toggleInternshipVisibility(rep);
-                    break;
-                case 6:
-                    editInternship(rep);
-                    break;
-                case 7:
-                    deleteInternship(rep);
-                    break;
-                case 8:
-                    changePassword(rep);
-                    break;
-                case 9:
-                    loggedIn = false;
-                    System.out.println("Logged out successfully.");
-                    break;
-                default:
-                    System.out.println("Invalid option.");
+                switch (option) {
+                    case 1:
+                        createInternship(rep);
+                        break;
+                    case 2:
+                        viewMyInternships(rep);
+                        break;
+                    case 3:
+                        viewApplicationsForInternships(rep);
+                        break;
+                    case 4:
+                        approveRejectApplications(rep);
+                        break;
+                    case 5:
+                        toggleInternshipVisibility(rep);
+                        break;
+                    case 6:
+                        editInternship(rep);
+                        break;
+                    case 7:
+                        deleteInternship(rep);
+                        break;
+                    case 8:
+                        changePassword(rep);
+                        break;
+                    case 9:
+                        loggedIn = false;
+                        System.out.println("Logged out successfully.");
+                        break;
+                    default:
+                        System.out.println("Invalid option.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a number.");
             }
         }
     }
 
+    /**
+     * Handles the creation of a new internship opportunity.
+     * 
+     * @param rep the company representative creating the internship
+     */
     private void createInternship(CompanyRep rep) {
         System.out.println("\nCreate Internship Opportunity");
         System.out.println("-----------------------------");
@@ -147,6 +184,11 @@ public class CompanyRepUI {
         System.out.println(result);
     }
 
+    /**
+     * Displays all internship opportunities created by the company representative.
+     * 
+     * @param rep the company representative viewing their internships
+     */
     private void viewMyInternships(CompanyRep rep) {
         System.out.println("\nMy Internship Opportunities");
         System.out.println("---------------------------");
@@ -162,6 +204,11 @@ public class CompanyRepUI {
         }
     }
 
+    /**
+     * Displays all applications for the company representative's internships.
+     * 
+     * @param rep the company representative viewing applications
+     */
     private void viewApplicationsForInternships(CompanyRep rep) {
         System.out.println("\nApplications for My Internships");
         System.out.println("-------------------------------");
@@ -191,6 +238,11 @@ public class CompanyRepUI {
         }
     }
 
+    /**
+     * Handles the company representative approving or rejecting applications.
+     * 
+     * @param rep the company representative making the decision
+     */
     private void approveRejectApplications(CompanyRep rep) {
         System.out.println("\nApprove/Reject Applications");
         System.out.println("---------------------------");
@@ -206,6 +258,11 @@ public class CompanyRepUI {
         System.out.println(result);
     }
 
+    /**
+     * Handles toggling the visibility of an internship opportunity.
+     * 
+     * @param rep the company representative toggling visibility
+     */
     private void toggleInternshipVisibility(CompanyRep rep) {
         System.out.println("\nToggle Internship Visibility");
         System.out.println("----------------------------");
@@ -219,6 +276,11 @@ public class CompanyRepUI {
         System.out.println(result);
     }
 
+    /**
+     * Handles editing an internship opportunity.
+     * 
+     * @param rep the company representative editing the internship
+     */
     private void editInternship(CompanyRep rep) {
         System.out.println("\nEdit Internship Opportunity");
         System.out.println("---------------------------");
@@ -236,6 +298,11 @@ public class CompanyRepUI {
         System.out.println(result);
     }
 
+    /**
+     * Handles deleting an internship opportunity.
+     * 
+     * @param rep the company representative deleting the internship
+     */
     private void deleteInternship(CompanyRep rep) {
         System.out.println("\nDelete Internship Opportunity");
         System.out.println("-----------------------------");
@@ -255,6 +322,11 @@ public class CompanyRepUI {
         }
     }
 
+    /**
+     * Handles the company representative changing their password.
+     * 
+     * @param rep the company representative changing password
+     */
     private void changePassword(CompanyRep rep) {
         System.out.println("\nChange Password");
         System.out.println("---------------");

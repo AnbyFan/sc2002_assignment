@@ -1,3 +1,13 @@
+/**
+ * Central data management class for the Internship Placement Management System.
+ * Handles loading and saving of all user accounts, internships, applications, and withdrawal requests.
+ * Manages CSV file I/O with graceful error handling and directory creation.
+ * Maintains counters for generating unique IDs for applications, internships, and withdrawal requests.
+ * 
+ * @author SCEC Group 2
+ * @version 1.67👐
+ */
+
 //control class to help with data loading
 //graceful handling & stuff
 
@@ -17,6 +27,10 @@ public class DataManager {
     private int internshipCounter;
     private int withdrawalCounter;
 
+    /**
+     * Constructs a DataManager and initializes all ArrayLists and ID counters.
+     * Automatically creates required directories (accounts and data).
+     */
     public DataManager() {
         students = new ArrayList<>();
         companyReps = new ArrayList<>();
@@ -31,6 +45,9 @@ public class DataManager {
         createDirectories();
     }
 
+    /**
+     * Creates the required directory structure (accounts and data folders) if they don't exist.
+     */
     private void createDirectories() {
         File accountsDir = new File("accounts");
         File dataDir = new File("data");
@@ -46,6 +63,10 @@ public class DataManager {
         }
     }
 
+    /**
+     * Loads all data from CSV files into memory.
+     * Calls individual load methods for each data type in proper order.
+     */
     public void loadAllData() {
         loadStudents();
         loadCCStaff();
@@ -55,6 +76,10 @@ public class DataManager {
         loadWithdrawalRequests();
     }
 
+    /**
+     * Saves all data to CSV files on disk.
+     * Calls individual save methods for each data type.
+     */
     public void saveAllData() {
         saveStudents();
         saveCCStaff();
@@ -64,6 +89,10 @@ public class DataManager {
         saveWithdrawalRequests();
     }
 
+    /**
+     * Loads student accounts from the studentAccounts.csv file.
+     * Parses CSV data and creates Student objects. Handles missing files gracefully.
+     */
     private void loadStudents() {
         String fileName = "accounts/studentAccounts.csv";
         try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
@@ -96,6 +125,9 @@ public class DataManager {
         }
     }
 
+    /**
+     * Saves all student accounts to studentAccounts.csv file.
+     */
     private void saveStudents() {
         String fileName = "accounts/studentAccounts.csv";
         try (PrintWriter pw = new PrintWriter(new FileWriter(fileName))) {
@@ -110,6 +142,9 @@ public class DataManager {
         }
     }
 
+    /**
+     * Loads Career Center Staff accounts from the CCStaffAccounts.csv file.
+     */
     private void loadCCStaff() {
         String fileName = "accounts/CCStaffAccounts.csv";
         try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
@@ -139,6 +174,9 @@ public class DataManager {
         }
     }
 
+    /**
+     * Saves all Career Center Staff accounts to CCStaffAccounts.csv file.
+     */
     private void saveCCStaff() {
         String fileName = "accounts/CCStaffAccounts.csv";
         try (PrintWriter pw = new PrintWriter(new FileWriter(fileName))) {
@@ -153,6 +191,9 @@ public class DataManager {
         }
     }
 
+    /**
+     * Loads company representative accounts from the CompRepAccounts.csv file.
+     */
     private void loadCompanyReps() {
         String fileName = "accounts/CompRepAccounts.csv";
         try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
@@ -189,6 +230,9 @@ public class DataManager {
         }
     }
 
+    /**
+     * Saves all company representative accounts to CompRepAccounts.csv file.
+     */
     private void saveCompanyReps() {
         String fileName = "accounts/CompRepAccounts.csv";
         try (PrintWriter pw = new PrintWriter(new FileWriter(fileName))) {
@@ -203,6 +247,9 @@ public class DataManager {
         }
     }
 
+    /**
+     * Loads internship opportunities from the internships.csv file.
+     */
     private void loadInternships() {
         String fileName = "data/internships.csv";
         try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
@@ -254,6 +301,9 @@ public class DataManager {
         }
     }
 
+    /**
+     * Saves all internship opportunities to internships.csv file.
+     */
     private void saveInternships() {
         String fileName = "data/internships.csv";
         try (PrintWriter pw = new PrintWriter(new FileWriter(fileName))) {
@@ -270,6 +320,9 @@ public class DataManager {
         }
     }
 
+    /**
+     * Loads internship applications from the applications.csv file.
+     */
     private void loadApplications() {
         String fileName = "data/applications.csv";
         try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
@@ -308,6 +361,9 @@ public class DataManager {
         }
     }
 
+    /**
+     * Saves all internship applications to applications.csv file.
+     */
     private void saveApplications() {
         String fileName = "data/applications.csv";
         try (PrintWriter pw = new PrintWriter(new FileWriter(fileName))) {
@@ -321,6 +377,9 @@ public class DataManager {
         }
     }
 
+    /**
+     * Loads withdrawal requests from the withdrawalRequests.csv file.
+     */
     private void loadWithdrawalRequests() {
         String fileName = "data/withdrawalRequests.csv";
         try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
@@ -360,6 +419,9 @@ public class DataManager {
         }
     }
 
+    /**
+     * Saves all withdrawal requests to withdrawalRequests.csv file.
+     */
     private void saveWithdrawalRequests() {
         String fileName = "data/withdrawalRequests.csv";
         try (PrintWriter pw = new PrintWriter(new FileWriter(fileName))) {
@@ -373,38 +435,83 @@ public class DataManager {
         }
     }
 
+    /**
+     * Gets all students.
+     * 
+     * @return ArrayList of all Student objects
+     */
     public ArrayList<Student> getStudents() {
         return students;
     }
 
+    /**
+     * Gets all company representatives.
+     * 
+     * @return ArrayList of all CompanyRep objects
+     */
     public ArrayList<CompanyRep> getCompanyReps() {
         return companyReps;
     }
 
+    /**
+     * Gets all Career Center Staff members.
+     * 
+     * @return ArrayList of all CCStaff objects
+     */
     public ArrayList<CCStaff> getCCStaff() {
         return ccStaff;
     }
 
+    /**
+     * Gets all internships.
+     * 
+     * @return ArrayList of all Internship objects
+     */
     public ArrayList<Internship> getInternships() {
         return internships;
     }
 
+    /**
+     * Gets all applications.
+     * 
+     * @return ArrayList of all Application objects
+     */
     public ArrayList<Application> getApplications() {
         return applications;
     }
 
+    /**
+     * Gets all withdrawal requests.
+     * 
+     * @return ArrayList of all WithdrawalRequest objects
+     */
     public ArrayList<WithdrawalRequest> getWithdrawalRequests() {
         return withdrawalRequests;
     }
 
+    /**
+     * Gets the next application ID and increments the counter.
+     * 
+     * @return the next application ID number
+     */
     public int getNextApplicationID() {
         return applicationCounter++;
     }
 
+    /**
+     * Gets the next internship ID and increments the counter.
+     * 
+     * @return the next internship ID number
+     */
     public int getNextInternshipID() {
         return internshipCounter++;
     }
 
+    /**
+     * Gets the next withdrawal request ID and increments the counter.
+     * 
+     * @return the next withdrawal ID number
+     */
     public int getNextWithdrawalID() {
         return withdrawalCounter++;
     }

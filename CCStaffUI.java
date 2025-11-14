@@ -1,3 +1,11 @@
+/**
+ * User interface class for Career Center Staff interactions in the internship placement system.
+ * Displays login screen, menus, and handles all CC staff-related user interactions.
+ * Provides Career Center Staff with a command-line interface to manage approvals and generate reports.
+ * 
+ * @author SCEC Group 2
+ * @version 1.67👐
+ */
 //UI for cc staff
 //same as other 2
 
@@ -10,6 +18,14 @@ public class CCStaffUI {
     private StudentController studentController;
     private DataManager dataManager;
 
+    /**
+     * Constructs a CCStaffUI with a Scanner, CCStaffController, StudentController, and DataManager.
+     * 
+     * @param sc the Scanner for user input
+     * @param ccStaffController the CCStaffController for business logic
+     * @param studentController the StudentController for accessing student information
+     * @param dataManager the DataManager for data access
+     */
     public CCStaffUI(Scanner sc, CCStaffController ccStaffController, 
                      StudentController studentController, DataManager dataManager) {
         this.sc = sc;
@@ -18,6 +34,9 @@ public class CCStaffUI {
         this.dataManager = dataManager;
     }
 
+    /**
+     * Displays the Career Center Staff login screen and handles authentication.
+     */
     public void displayLoginScreen() {
         System.out.println("\nCareer Center Staff Portal");
         System.out.println("--------------------------");
@@ -36,6 +55,11 @@ public class CCStaffUI {
         displayCCStaffMenu(staff);
     }
 
+    /**
+     * Displays the main Career Center Staff menu and handles menu navigation.
+     * 
+     * @param staff the logged-in Career Center Staff member
+     */
     private void displayCCStaffMenu(CCStaff staff) {
         boolean loggedIn = true;
         while (loggedIn) {
@@ -50,38 +74,44 @@ public class CCStaffUI {
             System.out.println("(7) Logout");
             System.out.print("Enter option: ");
 
-            int option = sc.nextInt();
-            sc.nextLine();
+            try {
+                int option = Integer.parseInt(sc.nextLine());
 
-            switch (option) {
-                case 1:
-                    approveRejectCompanyReps();
-                    break;
-                case 2:
-                    approveRejectInternships();
-                    break;
-                case 3:
-                    approveRejectWithdrawals();
-                    break;
-                case 4:
-                    generateReports();
-                    break;
-                case 5:
-                    viewAllInternships();
-                    break;
-                case 6:
-                    changePassword(staff);
-                    break;
-                case 7:
-                    loggedIn = false;
-                    System.out.println("Logged out successfully.");
-                    break;
-                default:
-                    System.out.println("Invalid option.");
+                switch (option) {
+                    case 1:
+                        approveRejectCompanyReps();
+                        break;
+                    case 2:
+                        approveRejectInternships();
+                        break;
+                    case 3:
+                        approveRejectWithdrawals();
+                        break;
+                    case 4:
+                        generateReports();
+                        break;
+                    case 5:
+                        viewAllInternships();
+                        break;
+                    case 6:
+                        changePassword(staff);
+                        break;
+                    case 7:
+                        loggedIn = false;
+                        System.out.println("Logged out successfully.");
+                        break;
+                    default:
+                        System.out.println("Invalid option.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a number.");
             }
         }
     }
 
+    /**
+     * Handles the approval/rejection of company representative registrations.
+     */
     private void approveRejectCompanyReps() {
         System.out.println("\nApprove/Reject Company Representatives");
         System.out.println("--------------------------------------");
@@ -115,6 +145,9 @@ public class CCStaffUI {
         System.out.println(result);
     }
 
+    /**
+     * Handles the approval/rejection of internship opportunities.
+     */
     private void approveRejectInternships() {
         System.out.println("\nApprove/Reject Internship Opportunities");
         System.out.println("---------------------------------------");
@@ -148,6 +181,9 @@ public class CCStaffUI {
         System.out.println(result);
     }
 
+    /**
+     * Handles the approval/rejection of student withdrawal requests.
+     */
     private void approveRejectWithdrawals() {
         System.out.println("\nApprove/Reject Withdrawal Requests");
         System.out.println("----------------------------------");
@@ -184,6 +220,9 @@ public class CCStaffUI {
         System.out.println(result);
     }
 
+    /**
+     * Handles the generation of internship reports with various filter options.
+     */
     private void generateReports() {
         System.out.println("\nGenerate Reports");
         System.out.println("----------------");
@@ -193,54 +232,61 @@ public class CCStaffUI {
         System.out.println("(4) Filter by Closing Date");
         System.out.println("(5) View All");
         System.out.print("Enter option: ");
-        int option = sc.nextInt();
-        sc.nextLine();
         
-        String filterType = "";
-        String filterValue = "";
-        
-        switch (option) {
-            case 1:
-                filterType = "Status";
-                System.out.print("Enter status (Pending/Approved/Rejected/Filled): ");
-                filterValue = sc.nextLine();
-                break;
-            case 2:
-                filterType = "Major";
-                System.out.print("Enter major: ");
-                filterValue = sc.nextLine();
-                break;
-            case 3:
-                filterType = "Level";
-                System.out.print("Enter level (Basic/Intermediate/Advanced): ");
-                filterValue = sc.nextLine();
-                break;
-            case 4:
-                filterType = "ClosingDate";
-                System.out.print("Enter closing date (YYYY-MM-DD): ");
-                filterValue = sc.nextLine();
-                break;
-            case 5:
-                filterType = "All";
-                break;
-            default:
-                System.out.println("Invalid option!");
-                return;
-        }
-        
-        ArrayList<Internship> filtered = ccStaffController.generateReport(filterType, filterValue);
-        
-        System.out.println("\nFiltered Internships:");
-        System.out.println("--------------------");
-        if (filtered.isEmpty()) {
-            System.out.println("No internships found matching criteria.");
-        } else {
-            for (Internship i : filtered) {
-                System.out.println(i.toString());
+        try {
+            int option = Integer.parseInt(sc.nextLine());
+            
+            String filterType = "";
+            String filterValue = "";
+            
+            switch (option) {
+                case 1:
+                    filterType = "Status";
+                    System.out.print("Enter status (Pending/Approved/Rejected/Filled): ");
+                    filterValue = sc.nextLine();
+                    break;
+                case 2:
+                    filterType = "Major";
+                    System.out.print("Enter major: ");
+                    filterValue = sc.nextLine();
+                    break;
+                case 3:
+                    filterType = "Level";
+                    System.out.print("Enter level (Basic/Intermediate/Advanced): ");
+                    filterValue = sc.nextLine();
+                    break;
+                case 4:
+                    filterType = "ClosingDate";
+                    System.out.print("Enter closing date (YYYY-MM-DD): ");
+                    filterValue = sc.nextLine();
+                    break;
+                case 5:
+                    filterType = "All";
+                    break;
+                default:
+                    System.out.println("Invalid option!");
+                    return;
             }
+            
+            ArrayList<Internship> filtered = ccStaffController.generateReport(filterType, filterValue);
+            
+            System.out.println("\nFiltered Internships:");
+            System.out.println("--------------------");
+            if (filtered.isEmpty()) {
+                System.out.println("No internships found matching criteria.");
+            } else {
+                for (Internship i : filtered) {
+                    System.out.println(i.toString());
+                }
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid input. Please enter a number.");
         }
     }
 
+    /**
+     * Displays all internships currently in the system.
+     */
     private void viewAllInternships() {
         System.out.println("\nAll Internships");
         System.out.println("---------------");
@@ -256,6 +302,11 @@ public class CCStaffUI {
         }
     }
 
+    /**
+     * Handles the Career Center Staff member changing their password.
+     * 
+     * @param staff the Career Center Staff member changing password
+     */
     private void changePassword(CCStaff staff) {
         System.out.println("\nChange Password");
         System.out.println("---------------");
@@ -278,6 +329,12 @@ public class CCStaffUI {
         }
     }
 
+    /**
+     * Finds an application by its ID from the data manager.
+     * 
+     * @param applicationID the ID of the application to find
+     * @return the Application object, or null if not found
+     */
     private Application findApplication(String applicationID) {
         for (Application a : dataManager.getApplications()) {
             if (a.getApplicationID().equals(applicationID)) return a;
@@ -285,6 +342,12 @@ public class CCStaffUI {
         return null;
     }
 
+    /**
+     * Finds an internship by its ID from the data manager.
+     * 
+     * @param internshipID the ID of the internship to find
+     * @return the Internship object, or null if not found
+     */
     private Internship findInternship(String internshipID) {
         for (Internship i : dataManager.getInternships()) {
             if (i.getInternshipID().equals(internshipID)) return i;

@@ -1,3 +1,11 @@
+/**
+ * Controller class for student-related operations in the internship placement system.
+ * Handles student authentication, internship browsing, applications, and placement management.
+ * Manages the business logic for students applying for and accepting internship placements.
+ * 
+ * @author SCEC Group 2
+ * @version 1.67👐
+ */
 //when logged in as student
 //control class to help graceful handlfign
 
@@ -8,10 +16,22 @@ import java.util.Comparator;
 public class StudentController {
     private DataManager dataManager;
 
+    /**
+     * Constructs a StudentController with a DataManager.
+     * 
+     * @param dataManager the DataManager instance for accessing data
+     */
     public StudentController(DataManager dataManager) {
         this.dataManager = dataManager;
     }
 
+    /**
+     * Authenticates a student by checking username and password.
+     * 
+     * @param userID the student's user ID
+     * @param password the student's password
+     * @return the authenticated Student object, or null if authentication fails
+     */
     public Student authenticate(String userID, String password) {
         for (Student s : dataManager.getStudents()) {
             if (s.getUserID().equals(userID) && s.getPassword().equals(password)) {
@@ -21,6 +41,13 @@ public class StudentController {
         return null;
     }
 
+    /**
+     * Gets a list of available internships that the student can apply for.
+     * Filters by visibility, approval status, closing date, and year/level requirements.
+     * 
+     * @param student the student to get available internships for
+     * @return ArrayList of available Internship objects sorted by title
+     */
     public ArrayList<Internship> getAvailableInternships(Student student) {
         ArrayList<Internship> available = new ArrayList<>();
         LocalDate today = LocalDate.now();
@@ -43,6 +70,14 @@ public class StudentController {
         return available;
     }
 
+    /**
+     * Allows a student to apply for an internship.
+     * Performs validation on active applications, internship status, and student eligibility.
+     * 
+     * @param student the student applying
+     * @param internshipID the ID of the internship to apply for
+     * @return a message indicating success or failure with reason
+     */
     public String applyForInternship(Student student, String internshipID) {
         long pendingCount = dataManager.getApplications().stream()
             .filter(a -> a.getStudentID().equals(student.getUserID()))
@@ -85,6 +120,12 @@ public class StudentController {
         return "Application submitted successfully! Application ID: " + appID;
     }
 
+    /**
+     * Gets all applications for a specific student.
+     * 
+     * @param student the student to get applications for
+     * @return ArrayList of Application objects for the student
+     */
     public ArrayList<Application> getMyApplications(Student student) {
         ArrayList<Application> myApps = new ArrayList<>();
         for (Application app : dataManager.getApplications()) {
@@ -95,6 +136,14 @@ public class StudentController {
         return myApps;
     }
 
+    /**
+     * Allows a student to accept a successful internship placement.
+     * Updates the application status, increments filled slots, and withdraws other applications.
+     * 
+     * @param student the student accepting the placement
+     * @param appID the application ID to accept
+     * @return a message indicating success or failure
+     */
     public String acceptPlacement(Student student, String appID) {
         Application selectedApp = null;
         for (Application app : dataManager.getApplications()) {
@@ -130,6 +179,14 @@ public class StudentController {
         return "Placement accepted! All other applications have been withdrawn.";
     }
 
+    /**
+     * Allows a student to request withdrawal from an internship.
+     * For pending applications, withdraws immediately. For confirmed applications, creates a withdrawal request.
+     * 
+     * @param student the student requesting withdrawal
+     * @param appID the application ID to withdraw from
+     * @return a message indicating success or failure
+     */
     public String requestWithdrawal(Student student, String appID) {
         Application app = findApplication(appID);
         if (app == null || !app.getStudentID().equals(student.getUserID())) {
@@ -157,10 +214,22 @@ public class StudentController {
         }
     }
 
+    /**
+     * Changes a student's password.
+     * 
+     * @param student the student whose password to change
+     * @param newPassword the new password
+     */
     public void changePassword(Student student, String newPassword) {
         student.setPassword(newPassword);
     }
 
+    /**
+     * Finds an internship by its ID.
+     * 
+     * @param internshipID the ID of the internship to find
+     * @return the Internship object, or null if not found
+     */
     private Internship findInternship(String internshipID) {
         for (Internship i : dataManager.getInternships()) {
             if (i.getInternshipID().equals(internshipID)) return i;
@@ -168,6 +237,12 @@ public class StudentController {
         return null;
     }
 
+    /**
+     * Finds an application by its ID.
+     * 
+     * @param applicationID the ID of the application to find
+     * @return the Application object, or null if not found
+     */
     private Application findApplication(String applicationID) {
         for (Application a : dataManager.getApplications()) {
             if (a.getApplicationID().equals(applicationID)) return a;
@@ -175,6 +250,12 @@ public class StudentController {
         return null;
     }
 
+    /**
+     * Finds a student by their ID.
+     * 
+     * @param studentID the ID of the student to find
+     * @return the Student object, or null if not found
+     */
     public Student findStudent(String studentID) {
         for (Student s : dataManager.getStudents()) {
             if (s.getUserID().equals(studentID)) return s;

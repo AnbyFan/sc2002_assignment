@@ -4,3 +4,9 @@ run_all_tests.bat
 
 # Data dir
 /data/
+
+#gitty
+/.github
+
+#backup
+/backup

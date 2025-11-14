@@ -1,3 +1,11 @@
+/**
+ * User interface class for student interactions in the internship placement system.
+ * Displays login screen, menus, and handles all student-related user interactions.
+ * Provides students with a command-line interface to manage their internship applications.
+ * 
+ * @author SCEC Group 2
+ * @version 1.67👐
+ */
 //CLI just for student, easier to manage if modification needed
 
 import java.util.ArrayList;
@@ -8,12 +16,22 @@ public class StudentUI {
     private StudentController studentController;
     private DataManager dataManager;
 
+    /**
+     * Constructs a StudentUI with a Scanner, StudentController, and DataManager.
+     * 
+     * @param sc the Scanner for user input
+     * @param studentController the StudentController for business logic
+     * @param dataManager the DataManager for data access
+     */
     public StudentUI(Scanner sc, StudentController studentController, DataManager dataManager) {
         this.sc = sc;
         this.studentController = studentController;
         this.dataManager = dataManager;
     }
 
+    /**
+     * Displays the student login screen and handles authentication.
+     */
     public void displayLoginScreen() {
         System.out.println("\nStudent Portal");
         System.out.println("--------------");
@@ -32,6 +50,11 @@ public class StudentUI {
         displayStudentMenu(student);
     }
 
+    /**
+     * Displays the main student menu and handles menu navigation.
+     * 
+     * @param student the logged-in student
+     */
     private void displayStudentMenu(Student student) {
         boolean loggedIn = true;
         while (loggedIn) {
@@ -46,38 +69,46 @@ public class StudentUI {
             System.out.println("(7) Logout");
             System.out.print("Enter option: ");
 
-            int option = sc.nextInt();
-            sc.nextLine();
+            try {
+                int option = Integer.parseInt(sc.nextLine());
 
-            switch (option) {
-                case 1:
-                    viewAvailableInternships(student);
-                    break;
-                case 2:
-                    applyForInternship(student);
-                    break;
-                case 3:
-                    viewMyApplications(student);
-                    break;
-                case 4:
-                    acceptPlacement(student);
-                    break;
-                case 5:
-                    requestWithdrawal(student);
-                    break;
-                case 6:
-                    changePassword(student);
-                    break;
-                case 7:
-                    loggedIn = false;
-                    System.out.println("Logged out successfully.");
-                    break;
-                default:
-                    System.out.println("Invalid option.");
+                switch (option) {
+                    case 1:
+                        viewAvailableInternships(student);
+                        break;
+                    case 2:
+                        applyForInternship(student);
+                        break;
+                    case 3:
+                        viewMyApplications(student);
+                        break;
+                    case 4:
+                        acceptPlacement(student);
+                        break;
+                    case 5:
+                        requestWithdrawal(student);
+                        break;
+                    case 6:
+                        changePassword(student);
+                        break;
+                    case 7:
+                        loggedIn = false;
+                        System.out.println("Logged out successfully.");
+                        break;
+                    default:
+                        System.out.println("Invalid option.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a number.");
             }
         }
     }
 
+    /**
+     * Displays available internships that the student can apply for.
+     * 
+     * @param student the student viewing internships
+     */
     private void viewAvailableInternships(Student student) {
         System.out.println("\nAvailable Internships");
         System.out.println("---------------------");
@@ -93,6 +124,11 @@ public class StudentUI {
         }
     }
 
+    /**
+     * Handles the student applying for an internship.
+     * 
+     * @param student the student applying
+     */
     private void applyForInternship(Student student) {
         System.out.println("\nApply for Internship");
         System.out.println("--------------------");
@@ -103,6 +139,11 @@ public class StudentUI {
         System.out.println(result);
     }
 
+    /**
+     * Displays all applications for the student.
+     * 
+     * @param student the student viewing applications
+     */
     private void viewMyApplications(Student student) {
         System.out.println("\nMy Applications");
         System.out.println("---------------");
@@ -121,6 +162,11 @@ public class StudentUI {
         }
     }
 
+    /**
+     * Handles the student accepting a successful internship placement.
+     * 
+     * @param student the student accepting placement
+     */
     private void acceptPlacement(Student student) {
         System.out.println("\nAccept Internship Placement");
         System.out.println("---------------------------");
@@ -150,6 +196,11 @@ public class StudentUI {
         System.out.println(result);
     }
 
+    /**
+     * Handles the student requesting withdrawal from an internship.
+     * 
+     * @param student the student requesting withdrawal
+     */
     private void requestWithdrawal(Student student) {
         System.out.println("\nRequest Withdrawal");
         System.out.println("------------------");
@@ -163,6 +214,11 @@ public class StudentUI {
         System.out.println(result);
     }
 
+    /**
+     * Handles the student changing their password.
+     * 
+     * @param student the student changing password
+     */
     private void changePassword(Student student) {
         System.out.println("\nChange Password");
         System.out.println("---------------");
@@ -185,6 +241,12 @@ public class StudentUI {
         }
     }
 
+    /**
+     * Finds an internship by its ID from the data manager.
+     * 
+     * @param internshipID the ID of the internship to find
+     * @return the Internship object, or null if not found
+     */
     private Internship findInternship(String internshipID) {
         for (Internship i : dataManager.getInternships()) {
             if (i.getInternshipID().equals(internshipID)) return i;
