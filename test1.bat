@@ -27,7 +27,7 @@ echo 1
 echo 7
 echo 4)>test_input.txt
 
-REM If a test file path is provided as the first argument, use it: test1.bat test\test_debug.txt
+REM If a test file path is provided as the first argument, use it: test1.bat test\<your_test_file>.txt
 if "%~1"=="" (
     type test_input.txt | java Main
 
