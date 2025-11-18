@@ -140,6 +140,13 @@ public class CCStaffController {
                     }
                 }
                 break;
+            case "Company":
+                for (Internship i : dataManager.getInternships()) {
+                    if (i.getCompanyName().equalsIgnoreCase(filterValue)) {
+                        filtered.add(i);
+                    }
+                }
+                break;
             case "Level":
                 for (Internship i : dataManager.getInternships()) {
                     if (i.getLevel().equalsIgnoreCase(filterValue)) {

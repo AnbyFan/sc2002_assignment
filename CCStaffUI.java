@@ -189,9 +189,10 @@ public class CCStaffUI {
         System.out.println("----------------");
         System.out.println("(1) Filter by Status");
         System.out.println("(2) Filter by Major");
-        System.out.println("(3) Filter by Level");
-        System.out.println("(4) Filter by Closing Date");
-        System.out.println("(5) View All");
+        System.out.println("(3) Filter by Company");
+        System.out.println("(4) Filter by Level");
+        System.out.println("(5) Filter by Closing Date");
+        System.out.println("(6) View All");
         System.out.print("Enter option: ");
         int option = sc.nextInt();
         sc.nextLine();
@@ -211,16 +212,21 @@ public class CCStaffUI {
                 filterValue = sc.nextLine();
                 break;
             case 3:
+                filterType = "Company";
+                System.out.print("Enter company name: ");
+                filterValue = sc.nextLine();
+                break;
+            case 4:
                 filterType = "Level";
                 System.out.print("Enter level (Basic/Intermediate/Advanced): ");
                 filterValue = sc.nextLine();
                 break;
-            case 4:
+            case 5:
                 filterType = "ClosingDate";
                 System.out.print("Enter closing date (YYYY-MM-DD): ");
                 filterValue = sc.nextLine();
                 break;
-            case 5:
+            case 6:
                 filterType = "All";
                 break;
             default:
