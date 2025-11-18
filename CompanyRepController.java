@@ -173,9 +173,11 @@ public class CompanyRepController {
                 return "This internship is already filled!";
             }
             app.setStatus("Successful");
+            dataManager.saveAllData();
             return "Application approved!";
         } else {
             app.setStatus("Unsuccessful");
+            dataManager.saveAllData();
             return "Application rejected!";
         }
     }
