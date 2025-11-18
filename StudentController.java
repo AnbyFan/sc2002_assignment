@@ -132,6 +132,7 @@ public class StudentController {
         String appID = "A" + String.format("%04d", dataManager.getNextApplicationID());
         Application app = new Application(appID, student.getUserID(), internshipID);
         dataManager.getApplications().add(app);
+        dataManager.saveAllData();
         
         return "Application submitted successfully! Application ID: " + appID;
     }
@@ -192,6 +193,7 @@ public class StudentController {
             }
         }
         
+        dataManager.saveAllData();
         return "Placement accepted! All other applications have been withdrawn.";
     }
 
@@ -223,9 +225,11 @@ public class StudentController {
             String reqID = "W" + String.format("%04d", dataManager.getNextWithdrawalID());
             WithdrawalRequest wr = new WithdrawalRequest(reqID, appID, student.getUserID());
             dataManager.getWithdrawalRequests().add(wr);
+            dataManager.saveAllData();
             return "Withdrawal request submitted for approval. Request ID: " + reqID;
         } else {
             app.setStatus("Withdrawn");
+            dataManager.saveAllData();
             return "Application withdrawn successfully!";
         }
     }

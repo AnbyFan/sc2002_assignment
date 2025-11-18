@@ -59,7 +59,7 @@ echo password
 echo 2
 echo I0001
 
-echo 9
+echo 7
 
 REM Student 2 applies
 echo 1
@@ -69,7 +69,7 @@ echo password
 echo 2
 echo I0001
 
-echo 9
+echo 7
 
 REM Student 3 applies
 echo 1
@@ -79,7 +79,7 @@ echo password
 echo 2
 echo I0001
 
-echo 9
+echo 7
 
 REM CompanyRep views applications and approves one
 echo 2
@@ -108,18 +108,3 @@ if "%~1"=="" (
 )
 
 echo Test 27 completed.
-pause
-
-if "%~1"=="" (
-    type test_input.txt | java Main
-    del test_input.txt
-) else (
-    if exist "%~1" (
-        type "%~1" | java Main
-    ) else (
-        echo Test file not found: %~1
-    )
-)
-
-echo Test 27 completed.
-pause

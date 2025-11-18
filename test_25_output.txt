@@ -1,0 +1,497 @@
+Overwriting account files from backup...
+Reset complete: backup files copied to accounts\
+Compiling Java files...
+Compilation successful!
+Testing Student application limits...
+Loaded 5 student accounts
+Loaded 3 CC staff accounts.
+Loaded 2 company rep. accounts
+Creating internships file
+No applications file found or error reading file. Starting fresh.
+Loaded 0 withdrawal requests.
+
+Super Cool Internship Placement Management System
+-----------------------
+Select your role:
+(1) Student
+(2) Company Representative
+(3) Career Center Staff
+(4) Quit
+Enter option: 
+Company Representative Portal
+-----------------------------
+(1) Login
+(2) Register
+Enter option: Enter Email (Company Rep ID): Enter Password: Login successful! Welcome, John Doe
+
+Company Representative Menu
+---------------------------
+(1) Create Internship Opportunity
+(2) View My Internship Opportunities
+(3) View Applications for My Internships
+(4) Approve/Reject Applications
+(5) Toggle Internship Visibility
+(6) Edit Internship Opportunity
+(7) Delete Internship Opportunity
+(8) Change Password
+(9) Logout
+Enter option: 
+Create Internship Opportunity
+-----------------------------
+Enter Internship Title: Enter Description: Enter Level (Basic/Intermediate/Advanced): Enter Preferred Major: Enter Opening Date (YYYY-MM-DD): Enter Closing Date (YYYY-MM-DD): Enter Number of Slots (max 10): Internship opportunity created! Internship ID: I0001
+Pending approval from Career Center Staff.
+
+Company Representative Menu
+---------------------------
+(1) Create Internship Opportunity
+(2) View My Internship Opportunities
+(3) View Applications for My Internships
+(4) Approve/Reject Applications
+(5) Toggle Internship Visibility
+(6) Edit Internship Opportunity
+(7) Delete Internship Opportunity
+(8) Change Password
+(9) Logout
+Enter option: Logged out successfully.
+
+Super Cool Internship Placement Management System
+-----------------------
+Select your role:
+(1) Student
+(2) Company Representative
+(3) Career Center Staff
+(4) Quit
+Enter option: 
+Career Center Staff Portal
+--------------------------
+Enter Staff ID (NTU account): Enter Password: Login successful! Welcome, Dr. Sng Hui Lin
+
+Career Center Staff Menu
+------------------------
+(1) Approve/Reject Company Representatives
+(2) Approve/Reject Internship Opportunities
+(3) Approve/Reject Withdrawal Requests
+(4) Generate Reports
+(5) View All Internships
+(6) Change Password
+(7) Logout
+Enter option: 
+Approve/Reject Internship Opportunities
+---------------------------------------
+Pending Internships:
+ID: I0001 | Title: Internship 1 | Company: Company A | Level: Basic | Major: Computer Science | Slots: 0/2 | Status: Pending
+
+Enter Internship ID: Approve (A) or Reject (R): Internship approved!
+
+Career Center Staff Menu
+------------------------
+(1) Approve/Reject Company Representatives
+(2) Approve/Reject Internship Opportunities
+(3) Approve/Reject Withdrawal Requests
+(4) Generate Reports
+(5) View All Internships
+(6) Change Password
+(7) Logout
+Enter option: Logged out successfully.
+
+Super Cool Internship Placement Management System
+-----------------------
+Select your role:
+(1) Student
+(2) Company Representative
+(3) Career Center Staff
+(4) Quit
+Enter option: 
+Company Representative Portal
+-----------------------------
+(1) Login
+(2) Register
+Enter option: Enter Email (Company Rep ID): Enter Password: Login successful! Welcome, John Doe
+
+Company Representative Menu
+---------------------------
+(1) Create Internship Opportunity
+(2) View My Internship Opportunities
+(3) View Applications for My Internships
+(4) Approve/Reject Applications
+(5) Toggle Internship Visibility
+(6) Edit Internship Opportunity
+(7) Delete Internship Opportunity
+(8) Change Password
+(9) Logout
+Enter option: 
+Create Internship Opportunity
+-----------------------------
+Enter Internship Title: Enter Description: Enter Level (Basic/Intermediate/Advanced): Enter Preferred Major: Enter Opening Date (YYYY-MM-DD): Enter Closing Date (YYYY-MM-DD): Enter Number of Slots (max 10): Internship opportunity created! Internship ID: I0002
+Pending approval from Career Center Staff.
+
+Company Representative Menu
+---------------------------
+(1) Create Internship Opportunity
+(2) View My Internship Opportunities
+(3) View Applications for My Internships
+(4) Approve/Reject Applications
+(5) Toggle Internship Visibility
+(6) Edit Internship Opportunity
+(7) Delete Internship Opportunity
+(8) Change Password
+(9) Logout
+Enter option: Logged out successfully.
+
+Super Cool Internship Placement Management System
+-----------------------
+Select your role:
+(1) Student
+(2) Company Representative
+(3) Career Center Staff
+(4) Quit
+Enter option: 
+Career Center Staff Portal
+--------------------------
+Enter Staff ID (NTU account): Enter Password: Login successful! Welcome, Dr. Sng Hui Lin
+
+Career Center Staff Menu
+------------------------
+(1) Approve/Reject Company Representatives
+(2) Approve/Reject Internship Opportunities
+(3) Approve/Reject Withdrawal Requests
+(4) Generate Reports
+(5) View All Internships
+(6) Change Password
+(7) Logout
+Enter option: 
+Approve/Reject Internship Opportunities
+---------------------------------------
+Pending Internships:
+ID: I0002 | Title: Internship 2 | Company: Company A | Level: Basic | Major: Computer Science | Slots: 0/2 | Status: Pending
+
+Enter Internship ID: Approve (A) or Reject (R): Internship approved!
+
+Career Center Staff Menu
+------------------------
+(1) Approve/Reject Company Representatives
+(2) Approve/Reject Internship Opportunities
+(3) Approve/Reject Withdrawal Requests
+(4) Generate Reports
+(5) View All Internships
+(6) Change Password
+(7) Logout
+Enter option: Logged out successfully.
+
+Super Cool Internship Placement Management System
+-----------------------
+Select your role:
+(1) Student
+(2) Company Representative
+(3) Career Center Staff
+(4) Quit
+Enter option: 
+Company Representative Portal
+-----------------------------
+(1) Login
+(2) Register
+Enter option: Enter Email (Company Rep ID): Enter Password: Login successful! Welcome, John Doe
+
+Company Representative Menu
+---------------------------
+(1) Create Internship Opportunity
+(2) View My Internship Opportunities
+(3) View Applications for My Internships
+(4) Approve/Reject Applications
+(5) Toggle Internship Visibility
+(6) Edit Internship Opportunity
+(7) Delete Internship Opportunity
+(8) Change Password
+(9) Logout
+Enter option: 
+Create Internship Opportunity
+-----------------------------
+Enter Internship Title: Enter Description: Enter Level (Basic/Intermediate/Advanced): Enter Preferred Major: Enter Opening Date (YYYY-MM-DD): Enter Closing Date (YYYY-MM-DD): Enter Number of Slots (max 10): Internship opportunity created! Internship ID: I0003
+Pending approval from Career Center Staff.
+
+Company Representative Menu
+---------------------------
+(1) Create Internship Opportunity
+(2) View My Internship Opportunities
+(3) View Applications for My Internships
+(4) Approve/Reject Applications
+(5) Toggle Internship Visibility
+(6) Edit Internship Opportunity
+(7) Delete Internship Opportunity
+(8) Change Password
+(9) Logout
+Enter option: Logged out successfully.
+
+Super Cool Internship Placement Management System
+-----------------------
+Select your role:
+(1) Student
+(2) Company Representative
+(3) Career Center Staff
+(4) Quit
+Enter option: 
+Career Center Staff Portal
+--------------------------
+Enter Staff ID (NTU account): Enter Password: Login successful! Welcome, Dr. Sng Hui Lin
+
+Career Center Staff Menu
+------------------------
+(1) Approve/Reject Company Representatives
+(2) Approve/Reject Internship Opportunities
+(3) Approve/Reject Withdrawal Requests
+(4) Generate Reports
+(5) View All Internships
+(6) Change Password
+(7) Logout
+Enter option: 
+Approve/Reject Internship Opportunities
+---------------------------------------
+Pending Internships:
+ID: I0003 | Title: Internship 3 | Company: Company A | Level: Basic | Major: Computer Science | Slots: 0/2 | Status: Pending
+
+Enter Internship ID: Approve (A) or Reject (R): Internship approved!
+
+Career Center Staff Menu
+------------------------
+(1) Approve/Reject Company Representatives
+(2) Approve/Reject Internship Opportunities
+(3) Approve/Reject Withdrawal Requests
+(4) Generate Reports
+(5) View All Internships
+(6) Change Password
+(7) Logout
+Enter option: Logged out successfully.
+
+Super Cool Internship Placement Management System
+-----------------------
+Select your role:
+(1) Student
+(2) Company Representative
+(3) Career Center Staff
+(4) Quit
+Enter option: 
+Company Representative Portal
+-----------------------------
+(1) Login
+(2) Register
+Enter option: Enter Email (Company Rep ID): Enter Password: Login successful! Welcome, John Doe
+
+Company Representative Menu
+---------------------------
+(1) Create Internship Opportunity
+(2) View My Internship Opportunities
+(3) View Applications for My Internships
+(4) Approve/Reject Applications
+(5) Toggle Internship Visibility
+(6) Edit Internship Opportunity
+(7) Delete Internship Opportunity
+(8) Change Password
+(9) Logout
+Enter option: 
+Create Internship Opportunity
+-----------------------------
+Enter Internship Title: Enter Description: Enter Level (Basic/Intermediate/Advanced): Enter Preferred Major: Enter Opening Date (YYYY-MM-DD): Enter Closing Date (YYYY-MM-DD): Enter Number of Slots (max 10): Internship opportunity created! Internship ID: I0004
+Pending approval from Career Center Staff.
+
+Company Representative Menu
+---------------------------
+(1) Create Internship Opportunity
+(2) View My Internship Opportunities
+(3) View Applications for My Internships
+(4) Approve/Reject Applications
+(5) Toggle Internship Visibility
+(6) Edit Internship Opportunity
+(7) Delete Internship Opportunity
+(8) Change Password
+(9) Logout
+Enter option: Logged out successfully.
+
+Super Cool Internship Placement Management System
+-----------------------
+Select your role:
+(1) Student
+(2) Company Representative
+(3) Career Center Staff
+(4) Quit
+Enter option: 
+Career Center Staff Portal
+--------------------------
+Enter Staff ID (NTU account): Enter Password: Login successful! Welcome, Dr. Sng Hui Lin
+
+Career Center Staff Menu
+------------------------
+(1) Approve/Reject Company Representatives
+(2) Approve/Reject Internship Opportunities
+(3) Approve/Reject Withdrawal Requests
+(4) Generate Reports
+(5) View All Internships
+(6) Change Password
+(7) Logout
+Enter option: 
+Approve/Reject Internship Opportunities
+---------------------------------------
+Pending Internships:
+ID: I0004 | Title: Internship 4 | Company: Company A | Level: Basic | Major: Computer Science | Slots: 0/2 | Status: Pending
+
+Enter Internship ID: Approve (A) or Reject (R): Internship approved!
+
+Career Center Staff Menu
+------------------------
+(1) Approve/Reject Company Representatives
+(2) Approve/Reject Internship Opportunities
+(3) Approve/Reject Withdrawal Requests
+(4) Generate Reports
+(5) View All Internships
+(6) Change Password
+(7) Logout
+Enter option: Logged out successfully.
+
+Super Cool Internship Placement Management System
+-----------------------
+Select your role:
+(1) Student
+(2) Company Representative
+(3) Career Center Staff
+(4) Quit
+Enter option: 
+Student Portal
+--------------
+Enter Student ID (e.g., U1234567A): Enter Password: Login successful! Welcome, Tan Wei Ling
+
+Student Menu
+------------
+(1) View Available Internships
+(2) Apply for Internship
+(3) View My Applications
+(4) Accept Internship Placement
+(5) Request Withdrawal
+(6) Change Password
+(7) Logout
+Enter option: 
+Apply for Internship
+--------------------
+Enter Internship ID: Application submitted successfully! Application ID: A0001
+
+Student Menu
+------------
+(1) View Available Internships
+(2) Apply for Internship
+(3) View My Applications
+(4) Accept Internship Placement
+(5) Request Withdrawal
+(6) Change Password
+(7) Logout
+Enter option: 
+Apply for Internship
+--------------------
+Enter Internship ID: Application submitted successfully! Application ID: A0002
+
+Student Menu
+------------
+(1) View Available Internships
+(2) Apply for Internship
+(3) View My Applications
+(4) Accept Internship Placement
+(5) Request Withdrawal
+(6) Change Password
+(7) Logout
+Enter option: 
+Apply for Internship
+--------------------
+Enter Internship ID: Application submitted successfully! Application ID: A0003
+
+Student Menu
+------------
+(1) View Available Internships
+(2) Apply for Internship
+(3) View My Applications
+(4) Accept Internship Placement
+(5) Request Withdrawal
+(6) Change Password
+(7) Logout
+Enter option: 
+My Applications
+---------------
+App ID: A0001 | Student: U2310001A | Internship: I0001 | Status: Pending | Date: 2025-11-19 | Internship 1
+App ID: A0002 | Student: U2310001A | Internship: I0002 | Status: Pending | Date: 2025-11-19 | Internship 2
+App ID: A0003 | Student: U2310001A | Internship: I0003 | Status: Pending | Date: 2025-11-19 | Internship 3
+
+Student Menu
+------------
+(1) View Available Internships
+(2) Apply for Internship
+(3) View My Applications
+(4) Accept Internship Placement
+(5) Request Withdrawal
+(6) Change Password
+(7) Logout
+Enter option: 
+Apply for Internship
+--------------------
+Enter Internship ID: You already have 3 active applications. Cannot apply for more.
+
+Student Menu
+------------
+(1) View Available Internships
+(2) Apply for Internship
+(3) View My Applications
+(4) Accept Internship Placement
+(5) Request Withdrawal
+(6) Change Password
+(7) Logout
+Enter option: 
+My Applications
+---------------
+App ID: A0001 | Student: U2310001A | Internship: I0001 | Status: Pending | Date: 2025-11-19 | Internship 1
+App ID: A0002 | Student: U2310001A | Internship: I0002 | Status: Pending | Date: 2025-11-19 | Internship 2
+App ID: A0003 | Student: U2310001A | Internship: I0003 | Status: Pending | Date: 2025-11-19 | Internship 3
+
+Student Menu
+------------
+(1) View Available Internships
+(2) Apply for Internship
+(3) View My Applications
+(4) Accept Internship Placement
+(5) Request Withdrawal
+(6) Change Password
+(7) Logout
+Enter option: Invalid option.
+
+Student Menu
+------------
+(1) View Available Internships
+(2) Apply for Internship
+(3) View My Applications
+(4) Accept Internship Placement
+(5) Request Withdrawal
+(6) Change Password
+(7) Logout
+Enter option: 
+Accept Internship Placement
+---------------------------
+You have no successful applications to accept.
+
+Student Menu
+------------
+(1) View Available Internships
+(2) Apply for Internship
+(3) View My Applications
+(4) Accept Internship Placement
+(5) Request Withdrawal
+(6) Change Password
+(7) Logout
+Enter option: 
+No more input available. Logging out...
+
+Super Cool Internship Placement Management System
+-----------------------
+Select your role:
+(1) Student
+(2) Company Representative
+(3) Career Center Staff
+(4) Quit
+Enter option: Exception in thread "main" java.util.NoSuchElementException: No line found
+	at java.base/java.util.Scanner.nextLine(Unknown Source)
+	at Main.main(Main.java:45)
+Test 25 completed.
+Press any key to continue . . . 
