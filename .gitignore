@@ -10,3 +10,6 @@ run_all_tests.bat
 
 #backup
 /backup
+
+#build
+*.class

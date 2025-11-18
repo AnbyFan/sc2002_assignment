@@ -75,6 +75,11 @@ public class CCStaffUI {
             System.out.print("Enter option: ");
 
             try {
+                if (!sc.hasNextLine()) {
+                    System.out.println("\nNo more input available. Logging out...");
+                    loggedIn = false;
+                    continue;
+                }
                 int option = Integer.parseInt(sc.nextLine());
 
                 switch (option) {
@@ -105,6 +110,9 @@ public class CCStaffUI {
                 }
             } catch (NumberFormatException e) {
                 System.out.println("Invalid input. Please enter a number.");
+            } catch (java.util.NoSuchElementException e) {
+                System.out.println("\nNo more input available. Logging out...");
+                loggedIn = false;
             }
         }
     }
