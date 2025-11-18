@@ -1,0 +1,156 @@
+Overwriting account files from backup...
+Reset complete: backup files copied to accounts\
+Compiling Java files...
+Compilation successful!
+Testing CC Staff approval and rejection of internship opportunities...
+Loaded 5 student accounts
+Loaded 3 CC staff accounts.
+Loaded 2 company rep. accounts
+Creating internships file
+No applications file found or error reading file. Starting fresh.
+Created withdrawal requests file
+
+Super Cool Internship Placement Management System
+-----------------------
+Select your role:
+(1) Student
+(2) Company Representative
+(3) Career Center Staff
+(4) Quit
+Enter option: 
+Company Representative Portal
+-----------------------------
+(1) Login
+(2) Register
+Enter option: Enter Email (Company Rep ID): Enter Password: Login successful! Welcome, John Doe
+
+Company Representative Menu
+---------------------------
+(1) Create Internship Opportunity
+(2) View My Internship Opportunities
+(3) View Applications for My Internships
+(4) Approve/Reject Applications
+(5) Toggle Internship Visibility
+(6) Edit Internship Opportunity
+(7) Delete Internship Opportunity
+(8) Change Password
+(9) Logout
+Enter option: 
+Create Internship Opportunity
+-----------------------------
+Enter Internship Title: Enter Description: Enter Level (Basic/Intermediate/Advanced): Enter Preferred Major: Enter Opening Date (YYYY-MM-DD): Enter Closing Date (YYYY-MM-DD): Enter Number of Slots (max 10): Internship opportunity created! Internship ID: I0001
+Pending approval from Career Center Staff.
+
+Company Representative Menu
+---------------------------
+(1) Create Internship Opportunity
+(2) View My Internship Opportunities
+(3) View Applications for My Internships
+(4) Approve/Reject Applications
+(5) Toggle Internship Visibility
+(6) Edit Internship Opportunity
+(7) Delete Internship Opportunity
+(8) Change Password
+(9) Logout
+Enter option: 
+Create Internship Opportunity
+-----------------------------
+Enter Internship Title: Enter Description: Enter Level (Basic/Intermediate/Advanced): Enter Preferred Major: Enter Opening Date (YYYY-MM-DD): Enter Closing Date (YYYY-MM-DD): Enter Number of Slots (max 10): Internship opportunity created! Internship ID: I0002
+Pending approval from Career Center Staff.
+
+Company Representative Menu
+---------------------------
+(1) Create Internship Opportunity
+(2) View My Internship Opportunities
+(3) View Applications for My Internships
+(4) Approve/Reject Applications
+(5) Toggle Internship Visibility
+(6) Edit Internship Opportunity
+(7) Delete Internship Opportunity
+(8) Change Password
+(9) Logout
+Enter option: Logged out successfully.
+
+Super Cool Internship Placement Management System
+-----------------------
+Select your role:
+(1) Student
+(2) Company Representative
+(3) Career Center Staff
+(4) Quit
+Enter option: 
+Career Center Staff Portal
+--------------------------
+Enter Staff ID (NTU account): Enter Password: Login successful! Welcome, Dr. Sng Hui Lin
+
+Career Center Staff Menu
+------------------------
+(1) Approve/Reject Company Representatives
+(2) Approve/Reject Internship Opportunities
+(3) Approve/Reject Withdrawal Requests
+(4) Generate Reports
+(5) View All Internships
+(6) Change Password
+(7) Logout
+Enter option: 
+Approve/Reject Internship Opportunities
+---------------------------------------
+Pending Internships:
+ID: I0001 | Title: Frontend Development Internship | Company: Company A | Level: Basic | Major: Computer Science | Slots: 0/3 | Status: Pending
+ID: I0002 | Title: Mobile App Development Internship | Company: Company A | Level: Intermediate | Major: Computer Science | Slots: 0/2 | Status: Pending
+
+Enter Internship ID: Approve (A) or Reject (R): Internship approved!
+
+Career Center Staff Menu
+------------------------
+(1) Approve/Reject Company Representatives
+(2) Approve/Reject Internship Opportunities
+(3) Approve/Reject Withdrawal Requests
+(4) Generate Reports
+(5) View All Internships
+(6) Change Password
+(7) Logout
+Enter option: 
+Approve/Reject Internship Opportunities
+---------------------------------------
+Pending Internships:
+ID: I0002 | Title: Mobile App Development Internship | Company: Company A | Level: Intermediate | Major: Computer Science | Slots: 0/2 | Status: Pending
+
+Enter Internship ID: Approve (A) or Reject (R): Internship rejected!
+
+Career Center Staff Menu
+------------------------
+(1) Approve/Reject Company Representatives
+(2) Approve/Reject Internship Opportunities
+(3) Approve/Reject Withdrawal Requests
+(4) Generate Reports
+(5) View All Internships
+(6) Change Password
+(7) Logout
+Enter option: 
+All Internships
+---------------
+ID: I0001 | Title: Frontend Development Internship | Company: Company A | Level: Basic | Major: Computer Science | Slots: 0/3 | Status: Approved
+ID: I0002 | Title: Mobile App Development Internship | Company: Company A | Level: Intermediate | Major: Computer Science | Slots: 0/2 | Status: Rejected
+
+Career Center Staff Menu
+------------------------
+(1) Approve/Reject Company Representatives
+(2) Approve/Reject Internship Opportunities
+(3) Approve/Reject Withdrawal Requests
+(4) Generate Reports
+(5) View All Internships
+(6) Change Password
+(7) Logout
+Enter option: Logged out successfully.
+
+Super Cool Internship Placement Management System
+-----------------------
+Select your role:
+(1) Student
+(2) Company Representative
+(3) Career Center Staff
+(4) Quit
+Enter option: Exiting application.
+Test 21 completed.
+Press any key to continue . . . 
