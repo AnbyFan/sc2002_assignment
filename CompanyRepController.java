@@ -102,9 +102,11 @@ public class CompanyRepController {
                                               openingDate, closingDate, rep.getCompanyName(), 
                                               rep.getUserID(), slots);
         dataManager.getInternships().add(internship);
-        
-        return "Internship opportunity created! Internship ID: " + internshipID + 
-               "\nPending approval from Career Center Staff.";
+         // Save data after creating internship so it's persisted to CSV
+         dataManager.saveAllData();
+
+         return "Internship opportunity created! Internship ID: " + internshipID + 
+             "\nPending approval from Career Center Staff.";
     }
 
     /**

@@ -116,6 +116,8 @@ public class CCStaffController {
         }
         
         internship.setStatus("Approved");
+        // Persist internship status change
+        dataManager.saveAllData();
         return "Internship approved!";
     }
 

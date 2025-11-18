@@ -61,6 +61,14 @@ public class StudentController {
                 if (student.getYearOfStudy() <= 2 && !internship.getLevel().equals("Basic")) {
                     continue;
                 }
+
+                // Restrict available internships by major: only show if preferred major matches student's major
+                String preferred = internship.getPreferredMajor();
+                if (preferred != null && !preferred.isEmpty()) {
+                    if (!preferred.equalsIgnoreCase(student.getMajor())) {
+                        continue;
+                    }
+                }
                 
                 available.add(internship);
             }
@@ -103,6 +111,14 @@ public class StudentController {
         
         if (student.getYearOfStudy() <= 2 && !internship.getLevel().equals("Basic")) {
             return "Year 1-2 students can only apply for Basic level internships!";
+        }
+
+        // Restrict by major: if internship has a preferred major, enforce it
+        String preferred = internship.getPreferredMajor();
+        if (preferred != null && !preferred.isEmpty()) {
+            if (!preferred.equalsIgnoreCase(student.getMajor())) {
+                return "This internship is restricted to students in " + preferred + " major!";
+            }
         }
         
         for (Application app : dataManager.getApplications()) {

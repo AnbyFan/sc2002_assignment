@@ -25,6 +25,20 @@ echo U2310001A
 echo password
 echo 1
 echo 7
+
+REM Log in as CC Staff (valid) and logout
+echo 3
+echo sng001
+echo password
+echo 7
+
+REM Log in as Company Rep (valid) and logout
+echo 2
+echo 1
+echo rep1
+echo password
+echo 9
+
 echo 4)>test_input.txt
 
 REM If a test file path is provided as the first argument, use it: test1.bat test\<your_test_file>.txt
@@ -42,5 +56,5 @@ if "%~1"=="" (
 )
 
 echo.
-echo Test completed!
+echo test 1 completed
 pause

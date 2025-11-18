@@ -1,0 +1,3 @@
+CompanyRepID,Name,CompanyName,Department,Position,Email,Status,Password
+rep1,John Doe,Company A,HR,Manager,rep1@company.com,Approved,password
+rep2,Jane Smith,Another Corp,Engineering,Director,rep2@another.com,Approved,password

@@ -9,7 +9,7 @@ run_all_tests.bat
 /.github
 
 #backup
-/backup
+#/backup
 
 #build
 *.class
